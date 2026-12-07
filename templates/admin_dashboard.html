@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Student Attendance Portal</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Portal</p>
+                <h1>Student Attendance &amp; Portal System</h1>
+                <p class="subtitle">Manage students, record daily attendance, and review SQL reports.</p>
+            </div>
+            <nav class="nav-actions">
+                <a class="button" href="/admin/attendance">Mark Attendance</a>
+                <a class="button secondary" href="/admin/reports">Admin Reports</a>
+                <a class="button outline" href="/admin/students/add">+ Add Student</a>
+                <a class="button outline" href="/logout">Logout</a>
+            </nav>
+        </header>
+
+        {{notice_html}}
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Students</div>
+                <div class="stat-value">{{total_students}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Attendance Entries</div>
+                <div class="stat-value">{{total_records}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Overall Attendance</div>
+                <div class="stat-value">{{overall_pct}}%</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Registered Students</h2>
+            <form class="filter-bar" method="GET" action="/admin">
+                <input type="text" name="search" placeholder="Search by roll no, name, email, or course..." value="{{search}}" />
+                <button class="button secondary" type="submit">Search</button>
+                {{clear_link}}
+            </form>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{student_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>Student Attendance &amp; Portal Management System &middot; Admin Console</footer>
+    </main>
+</body>
+</html>
