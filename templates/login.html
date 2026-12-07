@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Student Attendance &amp; Portal Management System</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="container narrow">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Python &bull; SQLite &bull; HTML5 &bull; CSS3</p>
+                <h1>Student Attendance Portal</h1>
+                <p class="subtitle">Sign in as Student or Admin to continue.</p>
+            </div>
+        </header>
+
+        {{notice_html}}
+
+        <section class="panel">
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label for="role">Login Role</label>
+                    <select id="role" name="role" required>
+                        <option value="student">Student Login</option>
+                        <option value="admin">Admin Login</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="identifier">Roll Number / Email (or Admin Username)</label>
+                    <input type="text" id="identifier" name="identifier" placeholder="e.g. BCA202601 or admin" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required />
+                </div>
+
+                <button class="button" type="submit" style="width: 100%; margin-top: 8px;">Sign In</button>
+            </form>
+
+            <div class="demo-box">
+                <strong>Demo Credentials:</strong><br />
+                Student: <code>BCA202601</code> / <code>student123</code><br />
+                Admin: <code>admin</code> / <code>admin123</code>
+            </div>
+        </section>
+
+        <footer>Student Attendance &amp; Portal Management System &middot; Academic Project</footer>
+    </main>
+</body>
+</html>
