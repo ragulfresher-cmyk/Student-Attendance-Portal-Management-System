@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Portal | Student Attendance Portal</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Student Portal</p>
+                <h1>Welcome, {{student_name}}</h1>
+                <p class="subtitle">Roll No: {{roll_no}} &bull; Course: {{course}} &bull; {{email}}</p>
+            </div>
+            <nav class="nav-actions">
+                <a class="button outline" href="/logout">Logout</a>
+            </nav>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Classes</div>
+                <div class="stat-value">{{total_classes}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Present</div>
+                <div class="stat-value">{{present_count}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Absent</div>
+                <div class="stat-value">{{absent_count}}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Attendance %</div>
+                <div class="stat-value">{{attendance_pct}}%</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>My Attendance History</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{log_rows}}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>Student Attendance &amp; Portal Management System &middot; Student View</footer>
+    </main>
+</body>
+</html>
