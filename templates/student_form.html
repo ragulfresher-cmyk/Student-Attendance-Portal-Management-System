@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Student | Student Attendance Portal</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <main class="container narrow">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">Admin Portal</p>
+                <h1>Add New Student</h1>
+                <p class="subtitle">Create a student record and portal login credentials.</p>
+            </div>
+            <a class="button outline" href="/admin">Back to Dashboard</a>
+        </header>
+
+        {{notice_html}}
+
+        <section class="panel">
+            <form method="POST" action="/admin/students/add">
+                <div class="form-group">
+                    <label for="roll_no">Roll Number</label>
+                    <input type="text" id="roll_no" name="roll_no" placeholder="e.g. BCA202604" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Arun K" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. arun.k@example.com" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <input type="text" id="course" name="course" placeholder="e.g. BCA" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Portal Password</label>
+                    <input type="password" id="password" name="password" placeholder="Default: student123" value="student123" required />
+                </div>
+
+                <button class="button" type="submit" style="width: 100%; margin-top: 8px;">Save Student</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
